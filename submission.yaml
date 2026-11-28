@@ -1,18 +1,19 @@
 # Copyright 2026 Google LLC
 # Licensed under the Apache License, Version 2.0.
 
-# Local development declaration. Before the final commit, restore the
-# submitted model (see submission.yaml.orig):
+# LOCAL DEVELOPMENT DECLARATION. Before the submitted commit, restore:
 #   name: plan-verify
 #   model_api: google-cloud/claude-opus-5-5
-# Kaggle allows generating artifacts on another model and switching the
+# (a copy is kept at ~/ple/ple/submission.yaml.submitted)
+# Kaggle allows generating artifacts/ on another model and switching the
 # declaration afterwards; the Writeup must name the model actually used.
 name: plan-verify
-model_api: openai-compatible/glm-4.5-flash
-model_base_url: https://open.bigmodel.cn/api/paas/v4
+model_api: openai-compatible/deepseek-flash
+model_base_url: https://api.deepseek.com/v1
 install: >-
   uv venv --python 3.12 /opt/harness/venv
   && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
 serve: /opt/harness/venv/bin/python {src}/serve.py
 env:
   MAX_OUTPUT_TOKENS: "32000"
+  REASONING_EFFORT: "high"
