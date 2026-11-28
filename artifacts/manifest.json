@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-11-28T17:42:18Z",
+  "created": "2026-11-28T19:37:03Z",
   "harness": {
     "name": "plan-verify",
     "model_api": "openai-compatible/deepseek-flash",
@@ -15,7 +15,7 @@
       "submission.yaml": "100644 d1883446e0e24e9e99c58259f77611d85b79ae20",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "0c223058c22eae69fab96e7d582eba31fc0a4cff",
+    "commit": "693820a46f98cbe8129f45501e4dbdfa67b990f4",
     "dirty": false
   },
   "tasks": {
@@ -48,16 +48,30 @@
       "skipped": []
     },
     "roof-deck-design": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "plan-verify-20261129-005049",
       "trial": "roof-deck-design__yPjAFAR",
       "ended": "ok",
       "reward": 0.3,
       "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/final_batch4__structural_task7_roof_deck_design__blind/output/submission.zip": "0d0a69b38787de8a8945d3865b068e61b63535e3"
       },
       "final_message": "a4ea9bdd05a1c5a9740623cdf8905a164c989d89",
+      "deleted": [],
+      "skipped": []
+    },
+    "eor-review-corrections": {
+      "run": "plan-verify-20261129-015103",
+      "trial": "eor-review-corrections__PdKHnxz",
+      "ended": "ok",
+      "reward": 0.292549,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/dc_structural__eor_revision__blind/output/submission.zip": "8349fafdee3f796a19ce1eea95a992abd7a1a039"
+      },
+      "final_message": "796c1eb905d37a1c58b06d417fc6fc5cf2bf2699",
       "deleted": [],
       "skipped": []
     }
