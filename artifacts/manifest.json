@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-11-28T20:46:04Z",
+  "created": "2026-11-28T21:30:10Z",
   "harness": {
     "name": "plan-verify",
     "model_api": "openai-compatible/deepseek-flash",
@@ -15,7 +15,7 @@
       "submission.yaml": "100644 d1883446e0e24e9e99c58259f77611d85b79ae20",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "316a85efa82ad4d332ebd01c9cfc35c5c7665f50",
+    "commit": "8e56f46b8b09fffbb7ee0549cc88af43914acf78",
     "dirty": false
   },
   "tasks": {
@@ -76,16 +76,30 @@
       "skipped": []
     },
     "division-26-specifications": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "plan-verify-20261129-034052",
       "trial": "division-26-specifications__c5RKEcD",
       "ended": "ok",
       "reward": 0.227692,
       "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/final_batch4__electrical_task8_electrical_specs__blind/output/submission.zip": "46e3bfd153b7cfdeb7b2181d275b249c7812ec94"
       },
       "final_message": "fa12c976e2e09e1787c8babc2b334ae4c8990a31",
+      "deleted": [],
+      "skipped": []
+    },
+    "cooling-water-flush-plan": {
+      "run": "plan-verify-20261129-044610",
+      "trial": "cooling-water-flush-plan__3qwwD8m",
+      "ended": "ok",
+      "reward": 0.355556,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip": "cc3f821264c8e37491a22be13dcea41f75331186"
+      },
+      "final_message": "9ff606e8381fc7577503ff709dd6ed113fe23df1",
       "deleted": [],
       "skipped": []
     }
