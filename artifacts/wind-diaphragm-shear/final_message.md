@@ -1,36 +1,24 @@
-All 8 items are fixed, and the review's item 8 exposed a genuine bug that has now been corrected. Final package is at `output/submission.zip` (five root files, byte-identical to the loose copies).
+All seven items are fixed, rebuilt and re-validated. Final package on disk at `output/submission.zip`.
 
-## The defect behind item 8
+## 1. Torsional moment — bug fixed
+`run.py` was projecting the resultant onto the **wall-line** direction instead of the **wind** direction, so `M_T` collapsed to ~47 / ~70 kip·ft. Now `|F| = |Fy|` for 000°/180° winds and `|Fx|` for 090°/270°, B = 240 / 180 ft, giving `M_T` = **5,169.6 kip·ft** (W09/W10) and **1,972.6 kip·ft** (W11/W12). Re-ran W09–W12 and every dependent sheet and PDF table. On the design as reviewed the corrected model reproduces the reviewer's figures exactly — W09 W 50.51, E 13.64, S 0.83; W10 W 30.44, S 9.46, N1 6.45, E2 28.77; W11 E 4.13, W 3.80; W12 W 3.86; stations W09 W@0.50 326 plf, W10 W@0.50 171 plf, W09 E@0.75 85 plf, W10 E@0.75 214 plf.
 
-The IFC `StartStation`/`EndStation` values are **building-grid coordinates along the wall axis** — on line N2 they run 180→240 in *x*, on line E2 140→180 in *y*. I was feeding them to a helper that treats a station as a distance measured from the line's start point. All four E2 piers were therefore lumped at the node (180,180) and all five N2 piers at (240,140), which manufactured the huge corner concentrations the reviewer saw.
+## 2. `Piers` embed column
+The panel count is now carried on the **first leg row only** (0 on the remaining legs); the column sums to **137**, matching the `Cost` quantity of 137 × $185 = $25,345.
 
-With the fix (`geom.line_point_abs`), and re-running everything:
+## 3. Register
+Six rows swapped in: **criteria 2, 3.1, 6.2; Spec 1.4; KRS‑CN 4.1; WT 4** (out: OBD 4.2, criteria 1, WT 6.4, AHJ 4, TS 5, criteria 4.1 exposure, criteria 4.2 Kz exponent). Still exactly **150 rows**, every clause machine‑verified to appear in its document, no row over eight numbers.
 
-| quantity | mine (before) | mine (after fix) | reviewer |
-|---|---|---|---|
-| W01 E2 reaction | 40.52 kip | **47.24** | 47.96 |
-| W01 E reaction | 23.75 | **18.66** | 18.98 |
-| W01 N2 reaction | 4.26 | **10.17** | 10.88 |
-| chord C-E2 | 24.83 | **12.81** | 13.6 |
-| chord K-E2 | 4.60 | **7.39** | 7.07 |
-| drift W01-Y | 0.519 in | **0.490** | 0.455* |
-| Convergence key reaction | 50.61 | **48.97** | 47.94 |
-| L2 max unit shear | 1157.7 plf | **715.4** | 773 |
+## 4. DXF zone clipping
+Every deck-zone rectangle is now clipped at the notch (x > 180, y > 140). **Z43 is drawn only over its 1,200 sf footprint (y 120–140)**, and no zone vertex falls inside the generator yard.
 
-*Tolerance for drift is 0.05 in, so this now agrees. The residual on N1/W05-N1 is a secondary X-direction reaction; §5.2 of the calculation package now records the complete corner set-up (pier node list, the four bars meeting at (180,140), and the hat-function loading of N2/E2) so the EOR can reproduce it exactly.
+## 5. PDF §5 empty columns
+Removed; replaced with a populated **“governing zone unit shear vs ASD capacity”** table (all 12 zones, demand, capacity, ratio).
 
-**Design re-optimised on the corrected model** (every candidate re-solved through DIAPH-MT): 4 types — `D22-36/7-4` in Z11–Z13 and Z43; `D22-36/4-2` in Z21–Z23, Z31, Z41, Z42; `D22-36/4-4` in Z32; `D20-36/9-4` in Z33. Drift 0.490 in, max zone utilisation 0.72, convergence 0.17 %, **installed cost $222,546**.
+## 6. Design basis — ALTA benchmark
+New §5 item 18 records the choice: BM‑2 = 3,941.02 ft vs FF‑A2 = 3,940.0 ft; zg = 3,940.0 ft used because every structural elevation (including h = 28.00 ft) is referenced to FF‑A2 and it is the conservative value — Ke 0.86708 vs 0.86704, q_h 28.746 vs 28.745 psf, no reported quantity affected. The design basis now carries **18** resolved conflicts.
 
-**One honest finding recorded, not hidden:** with the corrected pier positions panel **E201** carries 17.98 kip against the standard B1 capacity of 1.40 × 10 = 14.00 kip (utilisation 1.28), because the line-N2 roof reaction is delivered straight into line E2 at the generator-yard corner. This is now stated in calculations §9.1, the §12 summary and design basis §4.5 as requiring a panel-specific base enhancement under KRS-CN 3.2 (outside this package). The other 62 panels are within the standard B1.
+## 7. Deck re-optimisation
+Re-ran the constrained search (E201 ≤ 1.40 kip/ft, deflection ≤ 0.55 in, zone capacities, ≤ 4 types, $310k cap). The assignment now uses **D22‑36/4‑2, D22‑36/4‑4, D18‑36/7‑4 and D18‑36/9‑4** (Z42 moved to 9‑4), and installed cost fell to **$233,605** (deck $159,770 + chords $14,190 + 137 embeds $25,345 + 14 tie‑downs $34,300). §5 item 13 now explains why the stiff west/north zones show low demand/capacity (0.43, 0.25, 0.19, 0.34, 0.17) — they are what sheds shear away from the E2 corner; the capacity table in §5 makes that visible rather than hidden.
 
-## The other seven items
-1. **§3.11 Z22** rewritten: `D22-36/4-2`, 17.8 × 1.15 = **20.47 kip/in**, capacity 980/2.35 = **417 plf**, with an explicit note that 32.6/843 belong to `D22-36/7-4`.
-2. **§3.12** now lists all **four** types against OBD 4.6, zone by zone.
-3. **§4.4** now names the actual governing line (C-E2, 12.81 kip T / 12.33 kip C, all twelve lines on `PL3x3/8` after the fix).
-4. **Register** CDS-B36 Table 3 row value → **4**.
-5. **PDF §9.1**: the 0.90 margin sentence is deleted; the strict criteria 5.8 trigger is stated (all 18 T1 assemblies are strictly triggered; no provision panel remains).
-6. **L2 shear 715 vs 1320 inconsistency removed at source** — `Convergence.max_unit_shear_plf` is now the largest element shear over **all twelve scenarios** at each level, so the L2 value equals the Z33 value used for the deck check; the column is labelled in §6 and the "L3 exceeds capacity" wording is now conditional/dynamic.
-7. **Table 3.2** now multiplies by the band height: **249.4 / 83.5 / −55.7 plf**.
-8. Plus **PDF §5.2** (corner model set-up) and **design basis §4.5.2** (pier attachment convention).
-
-Re-verified after rebuild: 9 sheets, 12/12/73/72/216/144/24/3/15 rows, no blanks; re-analysis from the workbook reproduces every reported quantity (**0 mismatches**); register 141 rows, 0 bad clauses, 0 over-long rows; DXF all seven layers with the current deck codes; PDF 18 portrait sheets with the ASD footer on every page.
+**Final checks on the submitted design:** E201 = **13.64 kip = 1.36 kip/ft ≤ 1.40** (all 63 panels within B1, E202 next at 0.85); deflection 0.487 in ≤ 0.55 (absolute 0.495); worst zone ratio 0.91; max chord 10.57 kip ≤ 20.3; 4 deck types; convergence 515.6 / 602.6 / 645.8 plf and line W 53.78 / 53.99 / 54.05 kip → **0.11 %**. All 216 station shears, 144 reaction cells and 12 chord rows in the PDF reproduce the workbook exactly; all 7 DXF layers populated with both directions and the ASD statement.
