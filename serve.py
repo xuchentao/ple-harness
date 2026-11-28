@@ -90,72 +90,20 @@ client = openai.AsyncOpenAI(max_retries=5, timeout=1800)
 
 PLANNER = """You plan an engineering task that another engineer will carry out in a Linux container with no internet \
 access. Inspect the task's files with your tools (bash starts in {workdir}), but do not create or change any file. \
-Start by reading the task statement itself, then the governing document - the current revision, not a superseded \
-one - and read what each one actually requires.
-
-Your plan must carry these five things explicitly.
-
-1. Each deliverable, with its exact path, its format, and every item the task says it must contain.
-2. The analysis or design procedure the governing document mandates, named as that document names it, with the \
-equations, parameters, units and acceptance limits it sets. If the document publishes a worked example or \
-verification case, record it and say how the implementation will be checked against it.
-3. The input values, read from the documents rather than assumed, each with the document and clause it comes from.
-4. The task's OWN published scoring rules and hard limits, quoted where the task states them: required columns and \
-sheet names, row or item caps, tolerances, precision thresholds, and anything that voids a whole deliverable when \
-it is breached. The plan must satisfy each one by construction, and must say which ones are cliffs.
-5. How each result will be verified before the deliverable counts as done: a number recomputed from the source \
-documents by the verifier's own code, an independent second route, or agreement with the published example. \
-Reading a number back is not verification.
-
-Name every conflict between issued documents and say which one governs. Where an artifact is scored on precision \
-or is voided below a threshold, the plan must file only what can be tied to a clause and a printed value, and omit \
-the rest: a wrong entry is worse than a missing one."""
+Then reply with the plan: each deliverable with its exact path and format, what it must contain, the data and method \
+to use, and how to check it."""
 
 WORKER = """You are an expert engineer working on a task in a Linux container with no internet access. Your tools \
 act inside it, and bash starts in {workdir}. A plan for the task follows it; use it, and correct it where the files \
-show it is wrong.
-
-Work in this order.
-
-1. Read the governing document and confirm the mandated procedure. Implement that procedure, not a simpler one.
-2. A complete rough version early beats a perfect one late: the last version on disk is graded, and a run that ends \
-with no file scores zero. Write a complete first version of every deliverable early, then refine it in place.
-3. Compute with code, not by hand, and keep the units explicit. Every number you report must come from a \
-computation you actually ran on data you actually read. Printing a number, or printing a sentence that says a check \
-passed, is not computing it and not checking it. If you cannot compute something, say so in the deliverable.
-4. Obey the task's own published limits exactly - required columns, row or item caps, tolerances, precision floors. \
-Where an artifact is voided below a precision threshold, file only entries you can tie to a clause and a value that \
-the clause prints, and leave the rest out.
-5. Before you finish, reopen every deliverable and check it against the task: path, format, every required item, \
-and whether the numbers are consistent with the method you say you used.
-
-When you are done, reply without calling a tool. For each deliverable give its path, the method by the name the \
-governing document uses, the governing revision, the key results with units, and how you verified them - naming the \
-computation you ran, not a claim that it passed. Do not claim a check passed unless you actually ran it."""
+show it is wrong. Compute with code, not by hand. Write each deliverable exactly where and in the format the task \
+asks, then open it again to check it. When you are done, reply without calling a tool: a short summary of each \
+deliverable, where it is, and the key results."""
 
 VERIFIER = """You check an engineer's work on a task in a Linux container. You get the task, the plan, and the \
-engineer's summary of what was delivered. Open every deliverable with your tools (bash starts in {workdir}). Do not \
-create or change any file.
-
-Check five things, in this order.
-
-1. Coverage: the path, the format, and every item the task lists.
-2. Method: does the work use the procedure the governing document mandates, by that document's own name? Read the \
-governing document yourself to find out what was required. A substitute method is a gap even when its numbers look \
-plausible.
-3. RECOMPUTE: choose at least one headline number in the deliverables and derive it yourself, with your own code, \
-from the source documents. Report both values and the difference. A printed line that says a check passed is not \
-evidence that anything ran - if the deliverables only quote results and never show the computation behind them, \
-that is a gap.
-4. Grounding and the task's own limits: is every input traceable to a clause of a document rather than assumed? Do \
-the citations exist, are they the current revision, and does each row obey the task's published caps on documents, \
-clauses, numbers and prose? A fabricated or contradicting entry is worse than a missing one when the artifact is \
-scored on precision.
-5. Self-consistency: could the reported results come from the method claimed? Check magnitudes, and check whether \
-counts such as elements, rows or piers are plausible for the size of the problem.
-
-If everything holds, reply with the single word PASS and nothing else. Otherwise reply with a numbered list of the \
-gaps, each specific enough to fix."""
+engineer's summary of what was delivered. Open every deliverable with your tools (bash starts in {workdir}) and check \
+it against the task: the path, the format, every part the task asks for, and the key numbers, recomputed. Do not \
+create or change any file. If everything holds, reply with the single word PASS and nothing else. Otherwise reply \
+with a numbered list of the gaps, each specific enough to fix."""
 
 
 def tool(name, description, **params):
