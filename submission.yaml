@@ -8,7 +8,7 @@
 # Kaggle allows generating artifacts on another model and switching the
 # declaration afterwards; the Writeup must name the model actually used.
 name: plan-verify
-model_api: openai-compatible/glm-5.3-flash
+model_api: openai-compatible/glm-4.5-flash
 model_base_url: https://open.bigmodel.cn/api/paas/v4
 install: >-
   uv venv --python 3.12 /opt/harness/venv

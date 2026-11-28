@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+  "created": "2026-11-28T07:25:44Z",
+  "harness": {
+    "name": "plan-verify",
+    "model_api": "openai-compatible/glm-4.5-flash",
+    "tree": "d08434c03729f15a0e748be2d80037cd0e1f50816eb3d96166204689b30fb8c8",
+    "files": {
+      ".gitignore": "100644 fda3ba9bfb473fac576abce66431240652b74131",
+      "LICENSE": "100644 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "README.md": "100644 9dc6428ddd9d2822d70477e4ff7c8bf466e150f8",
+      "requirements.txt": "100644 13ba6dbe5a230d71da63dd42ee49e86f580056dc",
+      "serve.py": "100644 926eaf50452a74804aed8c5a658bd6ec91f44601",
+      "submission.yaml": "100644 9005270a34805852630944fe1315b94eecba903d",
+      "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
+    },
+    "commit": "8e61448b4a124422a9c62e765cd653f132416cec",
+    "dirty": true
+  },
+  "tasks": {
+    "wind-diaphragm-shear": {
+      "run": "plan-verify-20261128-143808",
+      "trial": "wind-diaphragm-shear__dJXxE2o",
+      "ended": "ok",
+      "reward": 0.011111,
+      "tree": "d08434c03729f15a0e748be2d80037cd0e1f50816eb3d96166204689b30fb8c8",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip": "c67c6116c1120d5c59150a3e4f29502f63909739"
+      },
+      "final_message": "546afae3acc8e0399c8e7de53a47ddcd5b6edbdb",
+      "deleted": [],
+      "skipped": []
+    }
+  }
+}
