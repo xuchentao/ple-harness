@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-11-29T02:50:25Z",
+  "created": "2026-11-29T09:07:11Z",
   "harness": {
     "name": "plan-verify",
     "model_api": "openai-compatible/deepseek-flash",
@@ -15,7 +15,7 @@
       "submission.yaml": "100644 d1883446e0e24e9e99c58259f77611d85b79ae20",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "4de2aa6cd80b0369b3fa2cef17da3b0d447d73b6",
+    "commit": "002cafc3a4c9e8cfc91ec95dae3e37957ca5db38",
     "dirty": false
   },
   "tasks": {
@@ -132,16 +132,72 @@
       "skipped": []
     },
     "frame-extension-method": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "plan-verify-20261129-095639",
       "trial": "frame-extension-method__5sAQkv6",
       "ended": "ok",
       "reward": 0.3484,
       "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/field_eng__constructability_4d__blind/output/submission.zip": "fb41d8b24294640c50d42c0cabd44962e4d55125"
       },
       "final_message": "11fd0acf714d21df53ac7c0f39207cf9c891f9eb",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-device-takeoff": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "plan-verify-20261129-125838",
+      "trial": "data-hall-device-takeoff__ZHb37Px",
+      "ended": "ok",
+      "reward": 0.208696,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "files": {
+        "filesystem/final_batch4__electrical_task17_ec_0205_d100__blind/output/submission.zip": "5b7a457bfa1b235d85098fb7afd54e1d06fa1ca3"
+      },
+      "final_message": "566a214f892be6f37fd6e0152427236147746bcf",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-center-site-model": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "plan-verify-20261129-135628",
+      "trial": "data-center-site-model__h2PnUB7",
+      "ended": "ok",
+      "reward": 1.0,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "files": {
+        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "7bc9ab198a997e805a0eb8927e00f58705923c58"
+      },
+      "final_message": "1009c4bbd841782736617a1cb2c972e65293171a",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "plan-verify-20261129-150220",
+      "trial": "data-hall-mep-routing__fHywzJ5",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "files": {
+        "app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py": "a15cc75b1867920a3223d3a61497c8233dcf8890"
+      },
+      "final_message": "ee174a24935a99675a1e42f058d9b7dd4906cc63",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing-offset": {
+      "run": "plan-verify-20261129-160508",
+      "trial": "data-hall-mep-routing-offset__nvtGKWQ",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/dc_model__hall_seed005_d100__mep_routing/output/solution.py": "af92deab6564bd36752c0ed5d486a864abfc6fce"
+      },
+      "final_message": "2fb607f7e17ab8cee512699e46cf035dd3d5ba45",
       "deleted": [],
       "skipped": []
     }
