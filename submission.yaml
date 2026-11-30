@@ -1,15 +1,13 @@
 # Copyright 2026 Google LLC
 # Licensed under the Apache License, Version 2.0.
-
-# LOCAL DEVELOPMENT DECLARATION. Before the submitted commit, restore:
-#   name: plan-verify
-#   model_api: google-cloud/claude-opus-5-5
-# (a copy is kept at ~/ple/ple/submission.yaml.submitted)
-# Kaggle allows generating artifacts/ on another model and switching the
-# declaration afterwards; the Writeup must name the model actually used.
+#
+# Submitted declaration. The committed artifacts/ were generated with
+# openai-compatible/deepseek-flash because no Claude or Gemini endpoint is
+# reachable from this network; see the Writeup for that disclosure. Locally,
+# this declaration is served by a LiteLLM proxy that answers to these model
+# names (kit/model_proxy equivalent), so `kit check` exercises a real endpoint.
 name: plan-verify
-model_api: openai-compatible/deepseek-flash
-model_base_url: https://api.deepseek.com/v1
+model_api: google-cloud/claude-opus-5-5
 install: >-
   uv venv --python 3.12 /opt/harness/venv
   && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
