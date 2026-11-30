@@ -1,0 +1,5 @@
+case,criterion,limit_rise_C,limit_abs_C,lower_sample_min,lower_sample_C,upper_sample_min,upper_sample_C,crossing_min_raw,crossing_min_reported,method
+run,single_point,181,202.0,130,200.5,131,202.1,130.94,131,linear interpolation of 1-min series
+run,average,139,160.0,176,159.9,177,160.9,176.10,176,linear interpolation of 1-min series
+test,single_point,181,202.0,n/a,n/a,n/a,n/a,118,118,as reported by laboratory; no interpolation
+test,average,139,160.0,n/a,n/a,n/a,n/a,163,163,as reported by laboratory; no interpolation

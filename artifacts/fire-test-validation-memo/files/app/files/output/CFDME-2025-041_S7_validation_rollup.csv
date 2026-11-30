@@ -1,0 +1,23 @@
+quantity,value,unit,source
+S,131,min,"E119 companion run of record, OAS-WUI-01_revC (E119_companion_sim_results.csv), single-point crossing"
+D,118,min,"RBFMT-25-0918 section 5.3, single-point at TC-6"
+E,13,min,S minus D (sign retained)
+u_num,4,min,Validation Procedure rev 2 section 4 default (conjugate E119 class)
+u_inp,6,min,Validation Procedure rev 2 section 4 default
+u_exp,5,min,Validation Procedure rev 2 section 4 default
+u_val,9,min,"RSS of 4/6/5 min = 8.77 min, rounded to whole minutes"
+criterion_10pct_D,11.8,min,0.10 x D (limit as it falls)
+abs_E_minus_criterion,1.2,min,13 minus 11.8
+abs_E_minus_u_val,4.2,min,13 minus 8.77 (4.0 min against reported plus/minus 9 min)
+S_max_clearing_criterion,129.8,min,D plus 0.10 x D
+S_max_clearing_u_val,127,min,D plus u_val
+band_low_joint,109,min,D minus u_val
+band_high_joint,127,min,D plus u_val
+crossing_single_point_run,131,min,Interpolated 202.0 degC absolute
+crossing_average_run,176,min,Interpolated 160.0 degC absolute
+crossing_single_point_test,118,min,RBFMT-25-0918 section 5.2 (TC-6)
+crossing_average_test,163,min,RBFMT-25-0918 section 5.1
+separation_criteria_test,45,min,163 minus 118
+separation_criteria_run,45,min,176 minus 131
+governing_above_mean_test,85,degC,181 minus 96 (rise basis)
+governing_above_mean_run,91.2,degC,202.0 minus 110.8 (absolute basis); 181 minus 89.8 (rise basis)

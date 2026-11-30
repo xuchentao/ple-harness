@@ -1,0 +1,14 @@
+C1: PASS — C1/C2 PASS: 130.94 min, 176.10 min, single-point governs, |E| > criterion and > u_val
+C2: PASS — single-point precedes average in both test and run; recompute asserts run order
+C3: PASS — E=13 min, crit=11.8 min, u_raw=8.77 min, Smax=129.8 min, Smax_u=126.77 min, band=(109.23,126.77) min
+C4: PASS — 8 occurrences of '129 min': 5: Bianca D or counterfactual; 5: Bianca D or counterfactual; 5: Bianca D or counterfactual; 6: whole-minute clearing limit; 10: Bianca D or counterfactual; 10: Bianca D or counterfactual; 10: Bianca D or counterfactual; 10: Bianca D or counterfactual
+C5: PASS — Section 6 table and one-line form contain S, D, E, u_val in order with both citations
+C6: PASS — 0 banned-word occurrences
+C7: PASS — revC 9/9 params; revD parapet 610.0 mm total 3355.0 mm; actual revC SHA-256 2a3fca86…; memo hash mismatch stated: True
+C8: PASS — paragraph lengths 1241 vs 1241
+C9: PASS — targeted physical-quantity audit: 57 strings checked, missing []; all D2/D3 rows carry a unit column or unit-bearing header
+C10: PASS — stamp present: True; firm-attributed rating phrases: 0
+C11: PASS — item 6 closed; items 1 and 8 remain closed; items 2,3,4,5,7,9,10 open; no other item claimed closed
+C12: PASS — source hashes before/after identical
+C13: PASS — 12 numbered headings; missing strings: []
+C14: PASS — 0 stray assertion/request phrases

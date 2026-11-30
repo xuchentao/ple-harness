@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-11-29T12:22:48Z",
+  "created": "2026-11-30T01:51:18Z",
   "harness": {
     "name": "plan-verify",
     "model_api": "openai-compatible/deepseek-flash",
@@ -15,7 +15,7 @@
       "submission.yaml": "100644 d1883446e0e24e9e99c58259f77611d85b79ae20",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "cc857fd6601e0a797f57e0167587e3cb7fcdbf3d",
+    "commit": "4c078eb0c925e0a2437337e4712b3feac7dfff49",
     "dirty": false
   },
   "tasks": {
@@ -216,16 +216,54 @@
       "skipped": []
     },
     "lv-cable-sizing": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "plan-verify-20261129-193116",
       "trial": "lv-cable-sizing__rENuXb7",
       "ended": "ok",
       "reward": 0.868908,
       "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/electrical__lv_cable_sizing__blind/output/submission.zip": "c76a26f1c4c45ca1a4c086276358b6236dafb79c"
       },
       "final_message": "6e99f554201b6eaec057e10e9b2ff9e0c0a8389b",
+      "deleted": [],
+      "skipped": []
+    },
+    "fire-test-validation-memo": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "plan-verify-20261130-085158",
+      "trial": "fire-test-validation-memo__PhHRxZR",
+      "ended": "ok",
+      "reward": 0.711538,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "files": {
+        "app/files/output/Bianca_20251010_paragraph.txt": "77d4566c8dc321eca29ec04b4ffc44849dc41e8d",
+        "app/files/output/CFDME-2025-041_S7_crossing_times.csv": "23b317c5c2a42e476388a76a29ffb2206c92cd46",
+        "app/files/output/CFDME-2025-041_S7_validation_memo_revA.docx": "a54a4067a7bfa28451cb802459c4ca82febdb43a",
+        "app/files/output/CFDME-2025-041_S7_validation_rollup.csv": "f307e2b61779e6f4885860caeea627542b611431",
+        "app/files/output/PLAN.md": "f8b302344b1bc823a4e9750cc8aed1e4b51196ed",
+        "app/files/output/checks/CHECK_RESULTS.txt": "8f7ae16c508ae587146d66f48b12b39ea8b1b1d2",
+        "app/files/output/checks/recompute_crossings.py": "3c8b3ff9be0cf1b8e2d4e9c0c3eabc0f1aca548b",
+        "app/files/output/checks/recompute_output.txt": "9d72f8f4bc207ab4e7de0ea28c5d68ed1b68bd30",
+        "app/files/output/checks/source_hashes_after.txt": "1dfb20260814e37a002ea5fb5f7b78cd928cf5d3",
+        "app/files/output/checks/source_hashes_before.txt": "1dfb20260814e37a002ea5fb5f7b78cd928cf5d3"
+      },
+      "final_message": "7e09cd3bc8ddb8231c2fa20d164705dd9730fae5",
+      "deleted": [],
+      "skipped": []
+    },
+    "landscape-sheet-revision": {
+      "run": "plan-verify-20261130-092827",
+      "trial": "landscape-sheet-revision__S9kXkBh",
+      "ended": "ok",
+      "reward": 0.233766,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/output/Memo_Callaway_DSR_Ph3_L4_Resubmittal_Commitment_2026-10-31.docx": "3e5226d010085ea18bf3ade05eef0cf8ae134979",
+        "app/files/output/Memo_Callaway_DSR_Ph3_L4_Resubmittal_Commitment_2026-10-31.pdf": "bc39992ee34487163df92a8d7a9910e152916f46"
+      },
+      "final_message": "1614adf1875f78b818ff7d3e02e5a92bc91e29eb",
       "deleted": [],
       "skipped": []
     }

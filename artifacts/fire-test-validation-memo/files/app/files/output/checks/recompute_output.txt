@@ -1,0 +1,22 @@
+case,criterion,limit_rise_C,limit_abs_C,lower_sample_min,lower_sample_C,upper_sample_min,upper_sample_C,crossing_min_raw,crossing_min_reported,method
+run,single_point,181,202.0,130,200.5,131,202.1,130.94,131,linear interpolation of 1-min series
+run,average,139,160.0,176,159.9,177,160.9,176.10,176,linear interpolation of 1-min series
+test,single_point,181,202.0,,,,,,118,value as reported by laboratory
+test,average,139,160.0,,,,,,163,value as reported by laboratory
+
+quantity,value,unit,source
+S,131,min,companion run single-point crossing
+D,118,min,RBFMT-25-0918 s5.3
+E,13,min,S minus D
+u_val,9,min,RSS 4/6/5 = 8.77
+criterion_10pct_D,11.8,min,0.10 x D
+abs_E_minus_criterion,1.2,min,|E| minus criterion
+abs_E_minus_u_val,4.2,min,|E| minus u_val
+S_max_clearing_criterion,129.8,min,D plus criterion
+S_max_clearing_u_val,127,min,D plus u_val
+band_low_joint,109,min,D minus u_val
+band_high_joint,127,min,D plus u_val
+separation_criteria_run,45,min,45.16 unrounded
+separation_criteria_test,45,min,163 minus 118
+governing_above_mean_run,91.2,degC,limit absolute minus mean at governance
+governing_above_mean_test,85,degC,181 minus 96
