@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-11-29T09:07:11Z",
+  "created": "2026-11-29T12:22:48Z",
   "harness": {
     "name": "plan-verify",
     "model_api": "openai-compatible/deepseek-flash",
@@ -15,7 +15,7 @@
       "submission.yaml": "100644 d1883446e0e24e9e99c58259f77611d85b79ae20",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "002cafc3a4c9e8cfc91ec95dae3e37957ca5db38",
+    "commit": "cc857fd6601e0a797f57e0167587e3cb7fcdbf3d",
     "dirty": false
   },
   "tasks": {
@@ -188,16 +188,44 @@
       "skipped": []
     },
     "data-hall-mep-routing-offset": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "plan-verify-20261129-160508",
       "trial": "data-hall-mep-routing-offset__nvtGKWQ",
       "ended": "ok",
       "reward": 0.0,
       "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/dc_model__hall_seed005_d100__mep_routing/output/solution.py": "af92deab6564bd36752c0ed5d486a864abfc6fce"
       },
       "final_message": "2fb607f7e17ab8cee512699e46cf035dd3d5ba45",
+      "deleted": [],
+      "skipped": []
+    },
+    "foundation-strategy": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "plan-verify-20261129-181420",
+      "trial": "foundation-strategy__RvmE2Hk",
+      "ended": "ok",
+      "reward": 0.375,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "files": {
+        "filesystem/dc_structural__foundation_strategy__blind/output/submission.zip": "c060ce44f3adabf9c153eaada103d18dac086caf"
+      },
+      "final_message": "971eb39ffa08fd3f63482e3296a473262991a8bb",
+      "deleted": [],
+      "skipped": []
+    },
+    "lv-cable-sizing": {
+      "run": "plan-verify-20261129-193116",
+      "trial": "lv-cable-sizing__rENuXb7",
+      "ended": "ok",
+      "reward": 0.868908,
+      "tree": "409d02eee39d6596515c65ce162795c496a34db60dc8f6347cdd1b9fc272a10d",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/electrical__lv_cable_sizing__blind/output/submission.zip": "c76a26f1c4c45ca1a4c086276358b6236dafb79c"
+      },
+      "final_message": "6e99f554201b6eaec057e10e9b2ff9e0c0a8389b",
       "deleted": [],
       "skipped": []
     }
